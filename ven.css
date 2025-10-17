@@ -1,0 +1,74 @@
+body{
+    background-color: burlywood;
+}
+.one{
+text-align: center;
+color:cadetblue;
+
+}
+.a1,.a2,.a3,.a4{
+    border-style: solid;
+    border-color: black;
+    height: 250px;
+    width: 300px;
+    border-width: 3px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 30px;
+    text-align: center;
+            box-shadow: 8px 8px 5px rgba(202, 175, 20, 0.96);
+            background-color: rgba(255, 217, 0, 0.96);
+        
+
+    
+}
+.b1,.b2,.b3,.b4{
+    border-style: solid;
+    border-color: black;
+    height: 250px;
+    width: 300px;
+    border-width: 3px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 30px;
+        text-align: center;
+                box-shadow: 8px 8px 5px rgba(121, 45, 193, 0.842) ;
+                background-color:blueviolet ;
+
+
+    
+}
+
+button{
+    color: blue;
+    size: 20px;
+    background-color:burlywood;
+    font-size: large;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 10px;
+
+    
+}
+button:hover{
+background-color: red;
+color: white;
+}
+h1, h2{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.amount{
+    text-align:center;
+}
+.pay {
+    text-align: center;
+    padding: 5px;   
+}
+.pay button{
+    font-size: x-large;
+}
+.pay button :hover{
+background-color: green;
+}
+.a1,.a2,.a3,.a4, :hover{
+    transform: scale(0.1.1);
+}

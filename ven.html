@@ -1,0 +1,462 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="ven.css">
+    
+</head>
+<body>
+  
+    <h1 class="one">Vending Machine</h1>
+    <div class="a1">
+       <div>
+        <h1>Kurkure</h1>
+        <h2>Price-10</h2>
+        <h3>Stock : 15</h3>
+        <button>Add</button>
+        <button>Add</button>
+        
+       </div>
+    </div>
+    <div class="a2">
+       <div>
+        <h1>Lays</h1>
+                <h2>Price-10</h2>
+                        <h3>Stock : 10</h3>
+
+                <button>Add</button>
+                <button>Add</button>
+
+
+       </div>
+    </div>
+    <div class="a3">
+       <div>
+        <h1>Mad Angles</h1>
+                <h2>Price-20</h2>
+                        <h3>Stock : 5</h3>
+
+                <button>Add</button>
+                <button>Add</button>
+
+       </div>
+    </div>
+    <div class="a4">
+       <div>
+        <h1>Bingo</h1>
+                <h2>Price-15</h2>
+                        <h3>Stock : 20</h3>
+
+                <button>Add</button>
+                <button>Add</button>
+
+       </div>
+    </div>
+    <div class="b1">
+       <div>
+        <h1>Kit Kat</h1>
+                <h2>Price-20</h2>
+                        <h3>Stock : 10</h3>
+
+                <button>Add</button>
+                <button>Add</button>
+
+       </div>
+    </div>
+    <div class="b2">
+       <div>
+        <h1>Dairy Mik</h1>
+                <h2>Price-15</h2>
+                        <h3>Stock : 15</h3>
+
+                <button>Add</button>
+                <button>Add</button>
+
+       </div>
+    </div>
+    <div class="b3">
+       <div>
+        <h1>5-Star</h1>
+                <h2>Price-25</h2>
+                        <h3>Stock : 20</h3>
+
+                <button>Add</button>
+                <button>Add</button>
+
+       </div>
+    </div>
+    <div class="b4">
+       <div>
+        <h1>Milky Bar</h1>
+                <h2>Price-30</h2>
+                        <h3>Stock : 5</h3>
+
+                <button>Add</button>
+                <button>Add</button>
+
+       </div>
+    </div>
+
+   <div class="amount">
+<h2>Total Number of Items = $</h2>
+   </div>
+
+
+<div class="pay">
+     <h1>Method of Payment</h1>
+    <button>Cash</button>
+    <button>G-Pay</button>
+    <button>Card</button>
+</div>
+<script>
+const addButtons = document.querySelectorAll("button");
+const minusButtons = document.querySelectorAll("button");
+const amountDisplay = document.querySelector(".amount h2");
+const payButtons = document.querySelectorAll(".pay button");
+
+let totalItems = 0;
+let totalPrice = 0;
+
+addButtons.forEach(button => {
+if (button.parentElement.classList.contains("pay")) return;
+
+button.addEventListener("click", () => {
+const parentDiv = button.parentElement;
+const stockText = parentDiv.querySelector("h3");
+const priceText = parentDiv.querySelector("h2");
+
+let stock = parseInt(stockText.textContent.split(":")[1].trim());
+const price = parseInt(priceText.textContent.split("-")[1].trim());
+
+if (stock > 0) {
+stock--; 
+totalItems++;
+totalPrice += price;
+stockText.textContent = "Stock : " + stock;
+
+amountDisplay.textContent = `Total Number of Items = ${totalItems} | Total Amount = ₹${totalPrice}`;
+} else {
+alert(" Out of stock!");
+}
+});
+});
+
+
+payButtons.forEach(button => {
+button.addEventListener("click",() => {
+if (totalItems === 0) {
+alert(" No items selected yet!");
+return;
+}
+const method = button.textContent.trim();
+if (method === "Cash") {
+alert(` You paid ₹${totalPrice} in Cash.\n Payment Successful!`);
+resetMachine();
+
+}
+else if (method === "Card") {
+alert(` Payment of ₹${totalPrice} Successful via Card.`);
+resetMachine();
+}
+else if (method === "G-Pay") {
+let pin = prompt(" Enter your GPay PIN:");
+if (pin === "1234") { 
+alert(` GPay Payment of ₹${totalPrice} Successful!`);
+resetMachine();
+} else {
+alert(" Wrong PIN! Payment Failed.");
+}
+}
+ });
+});
+
+
+function resetMachine() {
+    totalItems = 0;
+    totalPrice = 0;
+    amountDisplay.textContent = "Total Number of Items = $";
+}
+</script>
+  
+</body>
+   
+-->
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vending Machine</title>
+  <style>
+    body {
+      background-color: burlywood;
+      font-family: Arial, sans-serif;
+    }
+    .one {
+      text-align: center;
+      color: cadetblue;
+      font-size: 45px;
+    }
+
+
+    .a1, .a2, .a3, .a4,
+    .b1, .b2, .b3, .b4 {
+      border: 3px solid black;
+      height: 260px;
+      width: 300px;
+      border-radius: 10px;
+      display: inline-block;
+      margin: 30px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .a1, .a2, .a3, .a4 {
+      box-shadow: 8px 8px 5px rgba(202, 175, 20, 0.96);
+      background-color: rgba(255, 217, 0, 0.96);
+    }
+
+    .b1, .b2, .b3, .b4 {
+      box-shadow: 8px 8px 5px rgba(121, 45, 193, 0.842);
+      background-color: blueviolet;
+      color: white;
+    }
+
+    .a1:hover, .a2:hover, .a3:hover, .a4:hover,
+    .b1:hover, .b2:hover, .b3:hover, .b4:hover {
+      transform: scale(1.05);
+    }
+
+    
+    button {
+      color: blue;
+      background-color: burlywood;
+      font-size: large;
+      border-radius: 10px;
+      padding: 6px 12px;
+      border: 2px solid black;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    button:hover {
+      background-color: red;
+      color: white;
+    }
+
+
+    .amount {
+      text-align: center;
+      margin-top: 40px;
+      background-color: darkseagreen;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 20px;
+      box-shadow: 5px 5px 5px rgba(0,0,0,0.3);
+    }
+
+    
+    .pay {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      background-color: lightgray;
+      border-radius: 10px;
+      box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+    }
+    .pay h1 {
+      color: darkblue;
+      margin-bottom: 15px;
+    }
+    .pay button {
+      font-size: x-large;
+      margin: 10px;
+      padding: 10px 20px;
+      background-color: skyblue;
+      border: 2px solid black;
+      border-radius: 10px;
+    }
+    .pay button:hover {
+      background-color: green;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="one">Vending Machine</h1>
+
+
+  <div class="a1">
+    <h1>Kurkure</h1>
+    <h2>Price - 10</h2>
+    <h3>Stock : 10</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+  <div class="a2">
+    <h1>Lays</h1>
+    <h2>Price - 10</h2>
+    <h3>Stock : 10</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+  <div class="a3">
+    <h1>Mad Angles</h1>
+    <h2>Price - 10</h2>
+    <h3>Stock : 5</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+  <div class="a4">
+    <h1>Bingo</h1>
+    <h2>Price - 15</h2>
+    <h3>Stock : 10</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+ 
+  <div class="b1">
+    <h1>Kit Kat</h1>
+    <h2>Price - 20</h2>
+    <h3>Stock : 10</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+  <div class="b2">
+    <h1>Dairy Milk</h1>
+    <h2>Price - 15</h2>
+    <h3>Stock : 10</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+  <div class="b3">
+    <h1>5-Star</h1>
+    <h2>Price - 25</h2>
+    <h3>Stock : 10</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+  <div class="b4">
+    <h1>Milky Bar</h1>
+    <h2>Price - 30</h2>
+    <h3>Stock : 10</h3>
+    <button class="add">+</button>
+    <button class="minus">-</button>
+  </div>
+
+  
+  <div class="amount">
+    <h2>Total Number of Items = $</h2>
+  </div>
+
+  <div class="pay">
+    <h1>Method of Payment</h1>
+    <button>Cash</button>
+    <button>G-Pay</button>
+    <button>Card</button>
+  </div>
+
+  <script>
+    
+    const addButtons = document.querySelectorAll(".add");
+    const minusButtons = document.querySelectorAll(".minus");
+    const amountDisplay = document.querySelector(".amount h2");
+    const payButtons = document.querySelectorAll(".pay button");
+
+    let totalItems = 0;
+    let totalPrice = 0;
+
+   
+    addButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const parentDiv = button.parentElement;
+        const stockText = parentDiv.querySelector("h3");
+        const priceText = parentDiv.querySelector("h2");
+
+        let stock = parseInt(stockText.textContent.split(":")[1].trim());
+        const price = parseInt(priceText.textContent.split("-")[1].trim());
+
+        if (stock > 0) {
+          stock--;
+          totalItems++;
+          totalPrice += price;
+          stockText.textContent = "Stock : " + stock;
+          amountDisplay.textContent = `Total Number of Items = ${totalItems} | Total Amount = ₹${totalPrice}`;
+        } else {
+          alert(" Out of stock!");
+        }
+      });
+    });
+
+    
+    minusButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const parentDiv = button.parentElement;
+        const stockText = parentDiv.querySelector("h3");
+        const priceText = parentDiv.querySelector("h2");
+
+        let stock = parseInt(stockText.textContent.split(":")[1].trim());
+        const price = parseInt(priceText.textContent.split("-")[1].trim());
+
+       
+        if (totalItems > 0 && stock < 10) { 
+          stock++;
+          totalItems--;
+          totalPrice -= price;
+          stockText.textContent = "Stock : " + stock;
+          amountDisplay.textContent = `Total Number of Items = ${totalItems} | Total Amount = ₹${totalPrice}`;
+        } else {
+          alert(" Cannot remove more items!");
+        }
+      });
+    });
+
+   
+    payButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (totalItems === 0) {
+          alert(" Please select an item before payment!");
+          return;
+        }
+
+        const method = button.textContent.trim();
+
+        if (method === "Cash") {
+          alert(` You paid ₹${totalPrice} in Cash.\n Payment Successful!`);
+          resetMachine();
+        } else if (method === "Card") {
+          alert(` Payment of ₹${totalPrice} Successful via Card.`);
+          resetMachine();
+        } else if (method === "G-Pay") {
+          let pin = prompt(" Enter your GPay PIN:");
+          if (pin === "1234") {
+            alert(` GPay Payment of ₹${totalPrice} Successful!`);
+            resetMachine();
+          } else {
+            alert(" Wrong PIN! Payment Failed.");
+          }
+        }
+      });
+    });
+
+    
+    function resetMachine() {
+      totalItems = 0;
+      totalPrice = 0;
+      amountDisplay.textContent = "Total Number of Items = $";
+    }
+  </script>
+</body>
+</html>
